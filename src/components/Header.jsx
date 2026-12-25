@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { navLinks } from '../data/content';
 import { useScrollSpy } from '../hooks/useScrollSpy';
+import { getLenis } from '../hooks/useSmoothScroll';
 
 const SECTION_IDS = navLinks.map((link) => link.id);
 
@@ -22,8 +23,13 @@ export function Header() {
     window.requestAnimationFrame(() => {
       const target = document.getElementById(id);
       if (!target) return;
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+      const lenis = getLenis();
+      if (lenis) {
+        lenis.scrollTo(target);
+      } else {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+      }
       window.history.replaceState(null, '', `#${id}`);
     });
   };
@@ -62,6 +68,7 @@ export function Header() {
       <dialog
         ref={menuRef}
         id="mobile-menu"
+        data-lenis-prevent
         className="menu-dialog"
         aria-labelledby="mobile-menu-title"
         closedby="any"

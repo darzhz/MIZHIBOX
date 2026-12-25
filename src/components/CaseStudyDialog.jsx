@@ -195,6 +195,7 @@ export function CaseStudyDialog({ dialogRef, project, nextProject, total, onNext
     <dialog
       ref={dialogRef}
       id="case-study"
+      data-lenis-prevent
       className="case-dialog"
       aria-labelledby="case-dialog-title"
       closedby="any"

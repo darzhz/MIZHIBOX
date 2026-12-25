@@ -8,9 +8,11 @@ import { Process } from './components/Process';
 import { Ticker } from './components/Ticker';
 import { Work } from './components/Work';
 import { useReveal } from './hooks/useReveal';
+import { useSmoothScroll } from './hooks/useSmoothScroll';
 
 export default function App() {
   useReveal();
+  useSmoothScroll();
 
   return (
     <>
